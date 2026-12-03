@@ -1,3 +1,4 @@
+from typing import Optional
 class Stack:
     """LIFO stack of integers."""
 
@@ -14,13 +15,13 @@ class Stack:
         """Push integer x onto the top of the stack."""
         self._items.append(self._validate_int(x))
 
-    def pop(self) -> int | None:
+    def pop(self) -> Optional[int]:
         """Pop and return the top item, or None if the stack is empty."""
         if not self._items:
             return None
         return self._items.pop()
 
-    def peek(self) -> int | None:
+    def peek(self) -> Optional[int]:
         """Return the top item without removing it, or None if empty."""
         if not self._items:
             return None
