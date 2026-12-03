@@ -1,10 +1,11 @@
+from typing import Optional
 import math
 
 
 class Student:
     """Student with a name and a list of grades."""
 
-    def __init__(self, name: str, grades: list[float] | None = None) -> None:
+    def __init__(self, name: str, grades: Optional[list[float]] = None) -> None:
         if not isinstance(name, str) or not name.strip():
             raise ValueError("Student name cannot be empty.")
         self.name = name.strip()
@@ -31,7 +32,7 @@ class Student:
             return 0.0
         return sum(self._grades) / len(self._grades)
 
-    def best(self) -> float | None:
+    def best(self) -> Optional[float]:
         """Return the highest grade or None if there are no grades."""
         if not self._grades:
             return None
